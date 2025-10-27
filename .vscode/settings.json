@@ -1,0 +1,6 @@
+{
+  "java.configuration.updateBuildConfiguration": "interactive",
+  "java.compile.nullAnalysis.mode": "automatic",
+  "java.settings.url": ".vscode/settings.json",
+  "java.jdt.ls.vmargs": "-javaagent:lombok.jar -Xbootclasspath/a:lombok.jar"
+}

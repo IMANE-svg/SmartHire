@@ -1,0 +1,48 @@
+# Server Configuration
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+
+# Spring Configuration
+spring:
+  application:
+    name: SmartHire
+  
+  # Database Configuration - UPDATED CREDENTIALS
+  datasource:
+    url: jdbc:postgresql://localhost:5432/smarthire
+    username: postgres
+    password: Postgre2025
+    driver-class-name: org.postgresql.Driver
+  
+  # JPA Configuration
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+    show-sql: true
+  
+  # Security (temporary for development)
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          secret-key: your-jwt-secret-key-here
+
+# Logging
+logging:
+  level:
+    com.smarthire: DEBUG
+    org.springframework.security: DEBUG
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} - %msg%n"
+
+# Custom Application Properties
+app:
+  jwt:
+    secret: your-super-secret-jwt-key-change-in-production
+    expiration: 86400000 # 24 hours in milliseconds
